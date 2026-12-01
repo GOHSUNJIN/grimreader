@@ -787,8 +787,11 @@ const FIT_LEVELS = ['fit1', 'fit2', 'fit3', 'fit4'];
 // how many fit levels the current layout needs (0 = fits as is)
 function levelNeeded(){
   const b = document.body; b.classList.remove(...FIT_LEVELS);
-  for (let i = 0; i < FIT_LEVELS.length; i++) { if (!overflowing()) return i; b.classList.add(FIT_LEVELS[i]); }
-  return FIT_LEVELS.length;
+  // phones scroll inside the active pane, so they only try the three spacing levels and never fit4;
+  // if tighter spacing still doesn't fit, keep the normal spacing and let the pane scroll
+  const phone = window.innerWidth < 700, max = phone ? FIT_LEVELS.length - 1 : FIT_LEVELS.length;
+  for (let i = 0; i < max; i++) { if (!overflowing()) return i; b.classList.add(FIT_LEVELS[i]); }
+  return phone ? (overflowing() ? 0 : max) : max;
 }
 function fit(){
   let need;

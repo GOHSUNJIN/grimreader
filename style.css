@@ -589,15 +589,19 @@ ul.todo li.done .txt{text-decoration:line-through;color:var(--muted)}
 }
 
 /* ===== fit levels: added one by one by fit() in app.js only when something would be cut off =====
+   Levels add up (fit2 also has fit1, and so on). Token values per level:
+   fit2 gap 12 / card padding 16; fit3 gap 10 / padding 14 / checklist 8px items and gaps / line-height 1.45;
+   fit4 gap 8 / padding 12 / verdict card 12px 14px, then the page may scroll.
    They shrink spacing (the --gap, --pad-card, --list-gap and --item-pad tokens) and clamp long text.
    Font sizes stay on the scale and button labels stay visible. */
-body.fit1{--gap:12px;--pad-card:16px;--list-gap:10px;--item-pad:10px 14px}
++
+
 body.fit1 .tag,body.fit1 .foot,body.fit1 .yard{display:none}
 body.fit1 #result .card,body.fit1 #input .card{padding:12px}
 body.fit1 #input .card{gap:8px}
 body.fit1 .help{padding:6px 10px}
 
-body.fit2{--gap:10px;--pad-card:14px;--list-gap:8px;--item-pad:8px 12px}
+body.fit2{--gap:12px;--pad-card:16px}
 body.fit2 .steps,body.fit2 .sample small{display:none}
 body.fit2 h1{font-size:24px}
 body.fit2 .logo,body.fit2 .logo svg{width:34px;height:34px}
@@ -605,7 +609,9 @@ body.fit2 .iconbtn{width:auto;min-width:34px;height:34px}
 @media (min-width:900px){body.fit2 .iconbtn{padding:0 10px}}
 body.fit2 .warn .reasons{margin-top:2px}
 
-body.fit3{--gap:8px;--pad-card:12px;--list-gap:6px;--item-pad:6px 12px}
+body.fit3{--gap:10px;--pad-card:14px;--list-gap:8px;--item-pad:8px 12px;--lh-body:1.45}
+body.fit4{--gap:8px;--pad-card:12px}
+body.fit4 .bubble{padding:12px 14px}
 body.fit3 .drop .empty .env,body.fit3 .drop .empty .envstack,body.fit3 .kinds{display:none}
 body.fit3 .head{margin-bottom:-2px}
 body.fit3 .tile{padding:8px}

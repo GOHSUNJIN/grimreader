@@ -4,3 +4,6 @@
 .env.*
 node_modules/
 .env*
+
+# Playwright MCP output (screenshots and page snapshots)
+.playwright-mcp/

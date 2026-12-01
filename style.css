@@ -515,6 +515,8 @@ ul.todo li.done .txt{text-decoration:line-through;color:var(--muted)}
 @media (max-width:699px){
   :root{--fs-body:16px}
   .replypeek{display:none}
+  /* no avatar or bubble tail: the verdict card gets the full width */
+  .reaperbox,.bubble:before{display:none}
   /* the active pane scrolls inside the card; the header and the tab bar stay put */
   .pane.on{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   #pane-verdict>*,#pane-todo>*{flex:none}
@@ -641,6 +643,12 @@ body.fit3 #result .actions .sec{padding:5px 2px;min-height:40px}
   body.fit3 .humancard b{grid-area:1/1}
   body.fit3 .humancard .sec{grid-area:1/2}
   body.fit3 .humancard p{grid-area:2/1/3/-1}
+  /* last level: one scam reason (the rest behind "+N more") and no date under Deadline (Don't Miss shows it) */
+  body.fit4 .scam .reasons:not(.open) li:nth-child(2){display:none}
+  body.fit4 .scam .inlinebtn.phoneonly{display:inline-flex}
+  body.fit4 .scam .inlinebtn .lp{display:inline}
+  body.fit4 .scam .inlinebtn .lw{display:none}
+  body.fit4 .tile.due small{display:none}
 }
 /* last resort: let the page scroll rather than hide anything */
 html:has(body.fit4),body.fit4{overflow:auto}

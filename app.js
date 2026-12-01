@@ -1,6 +1,6 @@
 // ===== Edit these for your submission =====
 const PROJECT = {
-  category: 'Frankenstein',
+  category: 'Costume Contest',
   team: [
     { name: 'Sun Jin', role: 'Developer', link: 'https://gohsunjin.vercel.app/' },
     { name: 'Ritish', role: 'Developer', link: 'https://www.linkedin.com/in/prabhakaran-ritish-45286921a/' }

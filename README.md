@@ -1,7 +1,7 @@
 <p align="center"><img src="logo.svg" width="96" alt="Grim Reader wax seal logo"></p>
 
 <h1 align="center">Grim Reader</h1>
-<p align="center"><b>Scary letters, explained.</b><br>Kiroween 2026 · Frankenstein category · by Sun Jin and Ritish</p>
+<p align="center"><b>Scary letters, explained.</b><br>Kiroween 2026 · Costume Contest category · by Sun Jin and Ritish</p>
 
 <p align="center"><a href="https://grimreader.vercel.app/"><b>Try the live demo →</b></a></p>
 
@@ -14,7 +14,7 @@ The people hit hardest are older people, migrant workers and expats reading lett
 
 ## What It Does
 1. **Drop It.** Take a photo of the letter, upload a PDF, Word or text file (up to 3 pages), or paste the text.
-2. **Decode It.** The Grim Reader explains it in plain words in one of 9 languages, with a clear headline like "Act within 4 days" and the deadline, amount and scam risk.
+2. **Decode It.** The Grim Reader explains it in plain words in one of 9 languages, with a clear headline like "Act Within 4 Days" and the deadline, amount and scam risk.
 3. **Banish It.** Follow a short checklist, send the ready-made reply, set a reminder. When every step is done the letter is banished.
 
 | Feature | What it means for the reader |
@@ -23,18 +23,18 @@ The people hit hardest are older people, migrant workers and expats reading lett
 | **Deadline first** | The days left are the biggest thing on the screen, in the urgency colour, with the date underneath |
 | **Do This First** | The next step, always on top, synced with the full checklist |
 | **Where It Says This** | Tap the deadline or amount to see the exact sentence in the letter, so you never have to just trust the AI |
-| **Scary Words, Decoded** | Jargon like "arrears" or "S&CC" explained, with the sentence where it appears |
+| **Scary Words, Decoded** | Jargon like "arrears" or "S&CC" explained from the Explain Terms button, with the sentence where it appears |
 | **Scam detection** | Likely scams open with a banner listing why the message looks fake, and the verdict says "Don't pay or click anything" |
 | **Safety checks** | Every answer passes rule checks before you see it: real dates, sensible urgency, legal and scam flags |
 | **Reply, Ask, Get Help** | An editable reply that never admits fault, follow-up questions in your language and links to free help from real people for serious letters |
 | **Share with family** | WhatsApp, Telegram, email, text or copy from one Share button, with ID and account numbers hidden automatically |
-| **Listen** | The verdict read aloud with the best voice on your device, highlighting each sentence |
+| **Read Aloud** | The verdict read aloud with the best voice on your device, highlighting each sentence |
 | **Reminders** | A reminder card beside the checklist adds the deadline to Google Calendar |
 | **Graveyard** | Every letter you've handled as a tombstone, most urgent first, R.I.P. once banished |
-| **Built for everyone** | Fits every screen without scrolling, large tap targets, keyboard and screen reader support, reduced-motion support |
+| **Built for everyone** | Fits one screen on desktop. On phones each tab scrolls inside the card while the tabs stay in reach. Large text, large tap targets, keyboard and screen reader support, reduced-motion support |
 
-## Why Frankenstein
-Grim Reader stitches together parts that don't usually meet: a camera, a language model, rule-based safety checks, speech synthesis, calendar links and messaging apps, all wrapped in a haunted-house skin. The spooky theme has a job: it makes a stressful task feel lighter, and the spirit's mood tells you how urgent a letter is at a glance.
+## Why Costume Contest
+Grim Reader wears its spooky costume for a reason. The spirits show how urgent a letter is at a glance, the scam banner leads with a clear warning, and Banish It and the Graveyard turn a scary chore into something you finish. The reaper, wax seal and envelope are hand-made SVG and every sound is made in the browser. Under the costume the app stays calm, readable and accessible, so the headline and next step are always plain.
 
 ## How We Built It
 - A static web app: `index.html` (markup), `style.css` (styles), `app.js` (behaviour) and `icons.js` (icon data). No framework and no build step, so it loads fast on old phones.
@@ -42,7 +42,7 @@ Grim Reader stitches together parts that don't usually meet: a camera, a languag
 - Two small Vercel Functions in `api/` (`read.js` and `ask.js`) call the model, so the API key stays on the server. They store nothing and never log letter text.
 - Pure logic such as the rule checks and redaction lives in `lib/` and is covered by Node tests, including fast-check property tests.
 - Illustrations (the reaper, envelope and wax seal) are hand-made inline SVG. Icons are from Lucide. Sound effects are generated in the browser with the Web Audio API.
-- A layout routine (`fit()`) tightens spacing step by step so every screen fits on any device without scrolling.
+- A layout routine (`fit()`) tightens spacing step by step so the results fit one screen on desktop. On phones each tab scrolls inside the card.
 - Hosted on Vercel.
 
 ## How We Used Kiro
@@ -53,7 +53,7 @@ Grim Reader stitches together parts that don't usually meet: a camera, a languag
 
 ## Challenges
 - **Trust.** People shouldn't have to take an AI's word for a legal deadline. "Where It Says This" shows the original sentence, and the rule checks catch impossible dates or missing scam warnings.
-- **Fitting everything on one screen.** Older readers get lost when they scroll. We designed for phones first and built `fit()` so nothing is hidden or cut off on short screens.
+- **Fitting everything on one screen.** We first tried to fit every screen with no scrolling, using `fit()` to tighten spacing step by step. On phones we then chose larger readable text instead, so each tab scrolls inside the card while the tabs stay in reach. On desktop the results still fit one screen.
 - **Sharing safely.** A letter shared with family can leak account numbers, so sharing hides personal details automatically.
 
 ## What We Learned
@@ -68,7 +68,7 @@ Scam Radar (how often a scam was reported this week) and a downloadable reminder
 - **Ask the Grim Reader.** Follow-up questions about your letter, answered in your language.
 - 30-second tour, intro and Graveyard (saved in your browser).
 - Share menu, Copy and the Google Calendar link.
-- Listen, Where It Says This and Scary Words.
+- Read Aloud, Show in Letter and Explain Terms.
 
 ### Rate limit
 To protect the demo budget each person can read 10 letters per 10 minutes. The limit is kept in server memory, so it is best effort and can reset when the server restarts. Ask has its own limit of 10 questions per 10 minutes. Over the limit, the app asks you to wait and try again.

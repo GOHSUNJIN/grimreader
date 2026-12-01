@@ -7,6 +7,7 @@ inclusion: always
 Grim Reader turns a frightening official letter (tax notice, unpaid bill, town council arrears, fine, debt or court letter, or a scam text) into a calm, plain-language answer: what it is, how urgent it is, the deadline, the amount, the scam risk and exactly what to do next.
 
 Kiroween 2026 entry by Sun Jin and Ritish. Live at https://grimreader.vercel.app.
+Category: Costume Contest (polished, memorable, spooky user interface).
 
 ## Who it is for
 - Older people, migrant workers and expats reading letters in an unfamiliar system or language.

@@ -685,7 +685,7 @@ async function show(d, fresh, item){
 
   const items = d.actions;
   const have = d.documents.length ? `<span class="hl">${ic('file-text')}Have Ready</span><ul class="havelist">${d.documents.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  $('haveV').innerHTML = have; $('haveT').innerHTML = have;
+  $('have').innerHTML = have;
   $('todo').innerHTML = items.map((a,i) => `<li role="checkbox" aria-checked="${!!item.done[i]}" tabindex="0" class="${item.done[i] ? 'done' : ''}"><span class="box">${ic('check')}</span><span class="txt">${esc(a)}</span><span class="nextTag" aria-hidden="true">Next</span></li>`).join('');
   $('banished').classList.remove('on');
   const update = fromClick => {
@@ -793,7 +793,30 @@ function levelNeeded(){
   for (let i = 0; i < max; i++) { if (!overflowing()) return i; b.classList.add(FIT_LEVELS[i]); }
   return phone ? (overflowing() ? 0 : max) : max;
 }
+// Have Ready is one element. On wide screens fit() puts it in whichever column has more free height
+// (right, under the reminder card, unless the left column has more room); phones keep it in the Banish It pane.
+function freeHeight(z){
+  const cs = getComputedStyle(z), kids = [...z.children].filter(c => getComputedStyle(c).display !== 'none');
+  const used = kids.reduce((s, c) => s + c.offsetHeight, 0) + (parseFloat(cs.rowGap) || 0) * Math.max(0, kids.length - 1);
+  return z.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used;
+}
+function placeHave(){
+  const have = $('have'), home = $('remind'), left = document.querySelector('.actions');
+  const toHome = () => { if (have.previousElementSibling !== home) home.after(have); };
+  if (window.innerWidth < 700 || !have.innerHTML) { toHome(); return; }
+  if (!$('result').classList.contains('on')) return;
+  document.body.classList.remove(...FIT_LEVELS);
+  const panes = [...document.querySelectorAll('.side .pane')], shown = panes.find(p => p.classList.contains('on')), todo = $('pane-todo');
+  // measure both columns at the roomiest spacing without the block, then put it where there is more room
+  have.hidden = true; toHome();
+  panes.forEach(x => x.classList.toggle('on', x === todo));
+  const roomRight = freeHeight(todo), roomLeft = freeHeight($('pane-verdict'));
+  panes.forEach(x => x.classList.toggle('on', x === shown));
+  have.hidden = false;
+  if (roomLeft > roomRight) left.after(have);
+}
 function fit(){
+  placeHave();
   let need;
   if ($('result').classList.contains('on') && window.innerWidth >= 700) {
     // Two columns: the verdict stays on screen beside the tabs, so size for the tallest tab.

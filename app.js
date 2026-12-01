@@ -499,14 +499,14 @@ function bestVoice(langName){
 let speakRun = 0;
 function clearReading(){ document.querySelectorAll('.reading').forEach(e => e.classList.remove('reading')); }
 function stopSpeaking(){ speakRun++; if (canSpeak) speechSynthesis.cancel(); clearReading(); setSpeakBtn(false); }
-function setSpeakBtn(on){ const b = $('speak'); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'square' : 'volume-2') + `<span>${on ? 'Stop' : 'Listen'}</span>`; }
+function setSpeakBtn(on){ const b = $('speak'); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'square' : 'volume-2') + `<span>${on ? 'Stop Reading' : 'Read Aloud'}</span>`; }
 const sentences = s => String(s).split(/(?<=[.!?])\s+(?=\S)|(?<=[。！？])/).map(x => x.trim()).filter(Boolean);
 function speakParts(parts, langName){
   if (!canSpeak) return;
   if (speechSynthesis.speaking || speechSynthesis.pending) { stopSpeaking(); return; }
   if (!voices.length) loadVoices();
   const run = ++speakRun, v = bestVoice(langName), code = VOICE_LANG[langName] || 'en';
-  $('speak').title = v ? `Voice: ${v.name}` : 'Voice: device default';
+  $('speak').title = v ? `Read Aloud (voice: ${v.name})` : 'Read Aloud';
   setSpeakBtn(true);
   parts.forEach((p, i) => {
     const u = new SpeechSynthesisUtterance(p.text);
@@ -565,14 +565,14 @@ const SPIRITS = {
   high:  {c:'#ff5a69', name:'Poltergeist'},
   scam:  {c:'#b78cff', name:'Imposter!'}
 };
-const DARK = {'#8be36a':'#2f7a12','#f5c04a':'#8a6400','#ff5a69':'#b3122a','#b78cff':'#5a2fb0'};
+const DARK = {'#8be36a':'#276010','#f5c04a':'#6e4e00','#ff5a69':'#a50f25','#b78cff':'#5a2fb0'}; // text on parchment, 4.5:1 or better
 function plainLine(d, scam){
-  if (scam) return 'Don’t pay or click anything';
+  if (scam) return 'Don’t Pay or Click Anything';
   const n = d.days;
-  if (n !== null && n < 0) return 'Deadline passed, act today';
-  if (d.urgency === 'high') return n === null ? 'Act within days' : n === 0 ? 'Act today' : `Act within ${n} day${n === 1 ? '' : 's'}`;
-  if (d.urgency === 'medium') return n === null ? 'Handle in the next few weeks' : `Handle within ${n} days`;
-  return 'No rush, nothing scary here';
+  if (n !== null && n < 0) return 'Deadline Passed, Act Today';
+  if (d.urgency === 'high') return n === null ? 'Act Within Days' : n === 0 ? 'Act Today' : `Act Within ${n} Day${n === 1 ? '' : 's'}`;
+  if (d.urgency === 'medium') return n === null ? 'Handle in the Next Few Weeks' : `Handle Within ${n} Days`;
+  return 'No Rush, Nothing Scary Here';
 }
 const reaperSVG = (eye, mood) => {
   const eyes = mood === 'low' ? `<path d="M31 42q4-5 8 0M45 42q4-5 8 0" stroke="${eye}" stroke-width="3" fill="none" stroke-linecap="round"/>`
@@ -640,12 +640,12 @@ async function show(d, fresh, item){
   const risk = {low:['Low','Looks genuine','check','var(--slime)'], medium:['Medium','Double-check it','shield-alert','var(--amber)'], high:['High','Likely a scam','shield-alert','var(--blood)']}[d.scam_risk];
   const letterText = (item.ctx && item.ctx.text) || (current && current.text) || '';
   const dlWhere = d.deadline ? whereFor('deadline', d, letterText) : '', amWhere = d.amount ? whereFor('amount', d, letterText) : '';
-  const tileTag = (w, kind) => w ? `button class="tile" type="button" data-where="${kind}" aria-label="Show where the letter says the ${kind}"` : 'div class="tile"';
+  const tileTag = (w, kind) => w ? `button class="tile" type="button" data-where="${kind}" aria-label="Show in Letter: ${kind}" title="Show in Letter"` : 'div class="tile"';
   const tileEnd = w => w ? 'button' : 'div';
   $('tiles').innerHTML = [
-    `<${tileTag(dlWhere,'deadline').replace('class="tile"', `class="tile${d.deadline ? ' due' : ''}"`)}><span class="t">${ic('hourglass')}Deadline</span><b>${d.deadline ? (d.days < 0 ? 'Passed' : d.days === 0 ? 'Today' : `${d.days}<span class="unit"> day${d.days === 1 ? '' : 's'}</span>`) : 'None'}</b><small>${d.deadline ? esc(fmtDate(d.deadline)) : ''}</small>${dlWhere ? `<span class="where">${ic('eye')}Where?</span>` : ''}</${tileEnd(dlWhere)}>`,
-    `<${tileTag(amWhere,'amount')}><span class="t">${ic('coins')}Amount</span><b>${d.amount ? esc(String(d.amount).replace(/\s*\(.*\)/,'')) : 'None'}</b>${scam ? '<small>Do not pay</small>' : ''}${amWhere ? `<span class="where">${ic('eye')}Where?</span>` : ''}</${tileEnd(amWhere)}>`,
-    `<div class="tile"><span class="t">${ic(risk[2])}Scam Risk</span><b style="color:${risk[3]}">${risk[0]}</b></div>`].join('');
+    `<${tileTag(dlWhere,'deadline').replace('class="tile"', `class="tile${d.deadline ? ' due' : ''}"`)}><span class="t">${ic('hourglass')}Deadline</span><b>${d.deadline ? (d.days < 0 ? 'Passed' : d.days === 0 ? 'Today' : `${d.days}<span class="unit"> day${d.days === 1 ? '' : 's'}</span>`) : 'None'}</b><span class="meta"><small>${d.deadline ? esc(fmtDate(d.deadline)) : ''}</small>${dlWhere ? `<span class="where">${ic('eye')}Show in Letter</span>` : ''}</span></${tileEnd(dlWhere)}>`,
+    `<${tileTag(amWhere,'amount')}><span class="t">${ic('coins')}Amount</span><b>${d.amount ? esc(String(d.amount).replace(/\s*\(.*\)/,'')) : 'None'}</b><span class="meta">${scam ? '<small>Do not pay</small>' : ''}${amWhere ? `<span class="where">${ic('eye')}Show in Letter</span>` : ''}</span></${tileEnd(amWhere)}>`,
+    `<div class="tile"><span class="t">${ic(risk[2])}Scam Risk</span><b style="color:${risk[3]}">${risk[0]}</b><span class="meta"><small>${risk[1]}</small></span></div>`].join('');
 
   $('tiles').querySelectorAll('[data-where]').forEach(b => b.onclick = () => {
     const kind = b.dataset.where;
@@ -660,17 +660,17 @@ async function show(d, fresh, item){
     // phones show 1 bullet, wide screens 2 (CSS hides the others); the rest wait behind the button
     const li = (r, k) => `<li${k >= 3 ? ' hidden' : ''} title="${esc(r)}"><span>${esc(r)}</span></li>`, n = reasons.length;
     const fallback = scam ? 'Don’t pay or click anything.' : 'Check with the real organisation before you reply or pay.';
-    $('banner').innerHTML = `<div class="warn scam banner${scam ? '' : ' caution'}" id="scamBox">${ic('shield-alert')}<div><b>${scam ? 'Likely scam.' : 'Check this is real first'}</b>${reasons.length ? `<ul class="reasons" id="scamReasons">${reasons.map(li).join('')}</ul>${n > 1 ? `<button class="inlinebtn${n > 2 ? '' : ' phoneonly'}" type="button" id="scamMore" aria-expanded="false" aria-controls="scamReasons"><span class="lp">+${n - 1} more</span><span class="lw">+${n - 2} more</span></button>` : ''}` : `<p class="reasons">${fallback}</p>`}<div class="radarline" id="radarLine" hidden></div></div></div>`;
+    $('banner').innerHTML = `<div class="warn scam banner${scam ? '' : ' caution'}" id="scamBox">${ic('shield-alert')}<div><b>${scam ? 'Likely Scam.' : 'Check This Is Real First'}</b>${reasons.length ? `<ul class="reasons" id="scamReasons">${reasons.map(li).join('')}</ul>${n > 1 ? `<button class="inlinebtn${n > 2 ? '' : ' phoneonly'}" type="button" id="scamMore" aria-expanded="false" aria-controls="scamReasons"><span class="lp">+${n - 1} more</span><span class="lw">+${n - 2} more</span></button>` : ''}` : `<p class="reasons">${fallback}</p>`}<div class="radarline" id="radarLine" hidden></div></div></div>`;
     if ($('scamMore')) $('scamMore').onclick = () => { $('scamReasons').classList.add('open'); $('scamReasons').querySelectorAll('li[hidden]').forEach(x => x.hidden = false); $('scamMore').remove(); refit(); };
   }
   // needs a person: calm card right under the verdict
   const why = clean(d.human_reason || '').trim();
-  $('human').innerHTML = d.needs_human ? `<div class="humancard">${ic('scale')}<div class="ht"><b>Get a real person to check this</b>${why ? `<p title="${esc(why)}">${esc(why)}</p>` : ''}</div><button class="sec" type="button" data-open-help>Open Free Help${ic('arrow-right')}</button></div>` : '';
+  $('human').innerHTML = d.needs_human ? `<div class="humancard">${ic('scale')}<div class="ht"><b>Get a Real Person to Check This</b>${why ? `<p title="${esc(why)}">${esc(why)}</p>` : ''}</div><button class="sec" type="button" data-open-help>Open Free Help${ic('arrow-right')}</button></div>` : '';
   $('human').querySelectorAll('[data-open-help]').forEach(b => b.onclick = () => { selectTab('help'); fit(); const t = document.querySelector('.tab[data-pane="help"]'); if (t) t.focus(); });  if (d.scam_risk !== 'low') scamRadar(item);
 
   const jargon = d.jargon || [];
   $('wordsBtn').hidden = !jargon.length;
-  $('wordsBtn').setAttribute('aria-label', `Decode ${jargon.length} scary words`); $('wordsBtn').querySelector('span').textContent = 'Words';
+  $('wordsBtn').querySelector('span').textContent = 'Explain Terms';
   document.querySelector('.actions').style.gridTemplateColumns = `repeat(${[canSpeak, true, jargon.length > 0].filter(Boolean).length}, minmax(0, 1fr))`;
   const pick = i => {
     $('wordchips').querySelectorAll('.chip').forEach((c, k) => c.setAttribute('aria-selected', k === i));
@@ -684,7 +684,7 @@ async function show(d, fresh, item){
   $('wordsBtn').onclick = () => { pick(0); openOverlay('wordsSheet'); };
 
   const items = d.actions;
-  const have = d.documents.length ? `<span class="hl">${ic('file-text')}Have ready</span><ul class="havelist">${d.documents.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const have = d.documents.length ? `<span class="hl">${ic('file-text')}Have Ready</span><ul class="havelist">${d.documents.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   $('haveV').innerHTML = have; $('haveT').innerHTML = have;
   $('todo').innerHTML = items.map((a,i) => `<li role="checkbox" aria-checked="${!!item.done[i]}" tabindex="0" class="${item.done[i] ? 'done' : ''}"><span class="box">${ic('check')}</span><span class="txt">${esc(a)}</span><span class="nextTag" aria-hidden="true">Next</span></li>`).join('');
   $('banished').classList.remove('on');
@@ -714,7 +714,7 @@ async function show(d, fresh, item){
     const e = new Date(d.deadline+'T00:00:00'); e.setDate(e.getDate()+1);
     const details = `${clean(d.summary)}\n\nTo do:\n- ${d.actions.map(clean).join('\n- ')}`;
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Deadline: ' + clean(d.letter_type || 'letter'))}&dates=${d.deadline.replace(/-/g,'')}/${iso(e).replace(/-/g,'')}&details=${encodeURIComponent(details)}`;
-    $('remind').innerHTML = `<div class="remindcard"><span class="ri">${ic('bell')}</span><div class="rt"><b>Don't miss ${esc(fmtDate(d.deadline))}</b><small>Add a reminder to your calendar</small></div><div class="rb">${dl ? `<button class="sec" id="ics">${ic('bell')}Remind Me ${d.days >= 3 ? '3 Days' : '1 Day'} Before</button>` : ''}<a class="btn sm" href="${url}" target="_blank" rel="noopener">${ic('calendar-plus')}Add to Calendar</a></div></div>`;
+    $('remind').innerHTML = `<div class="remindcard"><span class="ri">${ic('bell')}</span><div class="rt"><b>Don't Miss ${esc(fmtDate(d.deadline))}</b><small>Add a reminder to your calendar</small></div><div class="rb">${dl ? `<button class="sec" id="ics">${ic('bell')}Remind Me ${d.days >= 3 ? '3 Days' : '1 Day'} Before</button>` : ''}<a class="btn sm" href="${url}" target="_blank" rel="noopener">${ic('calendar-plus')}Add to Calendar</a></div></div>`;
     if (dl) $('ics').onclick = async () => { try { await dl.save({ filename: 'grim-reader-deadline.ics', data: icsFor(d) }); $('ics').innerHTML = ic('check') + 'Reminder Saved'; } catch {} };
   }
 
@@ -839,9 +839,9 @@ async function openVictory(d, s){
 // ---------- judge's tour ----------
 const TOUR = [
   { sel: '.verdict', pane: 'verdict', text: 'The Grim Reader explains the letter in plain words. The headline says how urgent it is; the spirit tag adds the Halloween flavour.' },
-  { sel: '#tiles', pane: 'verdict', text: 'Tap Deadline or Amount to see exactly where the letter says it, so you never have to just trust the AI.' },
+  { sel: '#tiles', pane: 'verdict', text: 'Tap Show in Letter under Deadline or Amount to see exactly where the letter says it, so you never have to just trust the AI.' },
   { sel: '#first', pane: 'verdict', text: 'Do This First shows the next step. Mark Done ticks it off in the full list.' },
-  { sel: '.actions', pane: 'verdict', text: 'Listen reads it aloud. Share sends or copies it for family with personal details hidden. Words decodes scary jargon and shows where it is.' },
+  { sel: '.actions', pane: 'verdict', text: 'Read Aloud reads it out. Share sends or copies it for family with personal details hidden. Explain Terms decodes scary jargon and shows where it is.' },
   { sel: '#pane-todo', pane: 'todo', text: 'Banish It: tick every step to banish the letter, then share your victory. It also sets a reminder before the deadline.' },
   { sel: '#pane-reply', pane: 'reply', text: 'A polite reply is ready to edit and copy. It never admits fault or promises money.' },
   { sel: '#pane-ask', pane: 'ask', text: 'Ask the Grim Reader follow-up questions about this letter, in your language.' },

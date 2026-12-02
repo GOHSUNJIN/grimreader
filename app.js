@@ -523,7 +523,7 @@ function renderChat(){
   const keep = $('suggest'); if (keep.parentElement !== $('pane-ask')) $('pane-ask').insertBefore(keep, $('askForm')); // rescue before the chat is redrawn
   const recent = chat.slice(-4);
   $('chat').innerHTML = chat.length
-    ? (chat.length > 4 ? '<p class="note" style="color:var(--muted);text-align:center">Earlier messages hidden</p>' : '') + recent.map(m => `<div class="msg ${m.role === 'user' ? 'me' : 'reaper'}">${esc(m.content) || '<span class="candle" style="display:inline-block"></span>'}</div>`).join('')
+    ? (chat.length > 4 ? '<p class="note" style="color:var(--muted);text-align:center">Earlier messages hidden</p>' : '') + recent.map(m => `<div class="msg ${m.role === 'user' ? 'me' : 'reaper'}">${(m.role === 'user' ? esc(m.content) : esc(m.content).replace(/^[ \t]*[-*][ \t]+/gm, '• ').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/^#+[ \t]*/gm, '')) || '<span class="candle" style="display:inline-block"></span>'}</div>`).join('')
     : `<div class="chatempty">${ic('message-circle-question')}<b>Ask the Grim Reader</b><span>Anything about this letter, in your language.</span></div>`;
   const sug = $('suggest'), empty = $('chat').querySelector('.chatempty');
   if (empty) { empty.appendChild(sug); sug.style.display = 'flex'; } else { sug.style.display = 'none'; $('pane-ask').insertBefore(sug, $('askForm')); }
@@ -592,8 +592,9 @@ function whereInLetter(j, text){
     if (i < 0) { const w = term.split(/\s+/).sort((a, b) => b.length - a.length)[0]; i = w && w.length > 3 ? low.indexOf(w) : -1; }
     if (i >= 0) {
       let a = i, b = i;
-      while (a > 0 && !/[.!?\n]/.test(text[a - 1])) a--;
-      while (b < text.length && !/[.!?\n]/.test(text[b])) b++;
+      const ends = k => text[k] === '\n' || (/[.!?]/.test(text[k]) && (k + 1 >= text.length || /\s/.test(text[k + 1])));
+      while (a > 0 && !ends(a - 1)) a--;
+      while (b < text.length && !ends(b)) b++;
       if (b < text.length && /[.!?]/.test(text[b])) b++;
       quote = text.slice(a, b).trim(); start = i - a - (text.slice(a, b).length - text.slice(a, b).trimStart().length);
     }
@@ -622,7 +623,7 @@ async function show(d, fresh, item){
   const wait = 2600 - (Date.now() - shownAt); if (fresh && wait > 0) await new Promise(r => setTimeout(r, wait));
   d.days = daysUntil(d.deadline, today);
   if (fresh) {
-    item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), savedAt: Date.now(), d, done: [], banished: false, ctx: current && current.text ? { text: current.text, lang: current.lang, pages: 1 } : { lang: current && current.lang, pages: current && current.images ? current.images.length : 1 } };
+    item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), savedAt: Date.now(), d, done: [], banished: false, ctx: current && current.text ? { text: redact(current.text).text, lang: current.lang, pages: 1 } : { lang: current && current.lang, pages: current && current.images ? current.images.length : 1 } };
     yard.unshift(item); yard = yard.slice(0, 15); saveYard();
   }
   if (item !== currentItem) chat = [];

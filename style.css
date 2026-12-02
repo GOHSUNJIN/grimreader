@@ -5,7 +5,7 @@
    Results-screen type scale (tokens below): 21 title · 16.5 card title · 15 body (16 under 700px) · 12 label. */
 
 /* ===== tokens ===== */
-:root{--bg:#0b0912;--card:rgba(24,18,36,.88);--card2:rgba(0,0,0,.28);--line:#3a2b4f;--ink:#f3eefc;--muted:#bdb3d1;--pumpkin:#ff7a1a;--slime:#8be36a;--blood:#ff5a69;--amber:#f5c04a;--hex:#b78cff;--gold:#e9c46a;--parch:#efe0bd;--parch-ink:#2e2213;--seal:#b3202f;--fs-title:21px;--fs-card:16.5px;--fs-body:15px;--fs-label:12px;--lh-body:1.55;--gap:16px;--pad-card:20px;--list-gap:12px;--item-pad:12px 14px}
+:root{--bg:#0b0912;--card:rgba(24,18,36,.88);--card2:rgba(0,0,0,.28);--line:#3a2b4f;--ink:#f3eefc;--muted:#bdb3d1;--pumpkin:#ff7a1a;--slime:#8be36a;--blood:#ff5a69;--amber:#f5c04a;--hex:#b78cff;--gold:#e9c46a;--parch:#efe0bd;--parch-ink:#2e2213;--seal:#b3202f;--fs-title:21px;--fs-stat:18px;--fs-card:16.5px;--fs-body:15px;--fs-label:12px;--lh-body:1.55;--gap:16px;--pad-card:20px;--list-gap:12px;--item-pad:12px 14px}
 
 /* ===== base ===== */
 *{box-sizing:border-box}
@@ -228,13 +228,14 @@ button.tile{position:relative;font:inherit;color:inherit;text-align:left;cursor:
 button.tile:hover{border-color:var(--pumpkin)}
 .tile .t{display:flex;align-items:center;gap:5px;font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
 .tile .t svg{width:13px;height:13px;flex:none}
-.tile b{font-size:var(--fs-title);font-weight:700;line-height:1.2}
+.tile b{font-size:var(--fs-stat);font-weight:700;line-height:1.25;white-space:nowrap}
+.tile b.long{font-size:14.5px;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere}
 .tile .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:1lh}
 .tile small{color:var(--muted);font-size:var(--fs-label)}
-.tile .where{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-label);font-weight:600;color:var(--pumpkin)}
-.tile .where svg{width:13px;height:13px;flex:none}
+.tile .where{display:inline-flex;align-items:flex-start;gap:4px;font-size:var(--fs-label);font-weight:600;line-height:1.3;color:var(--pumpkin)}
+.tile .where svg{width:13px;height:13px;flex:none;margin-top:1px}
 .tile.due b{color:var(--u,var(--ink))}
-.tile.due b .unit{font-size:var(--fs-body);font-weight:600}
+.tile.due b .unit{font-size:14px;font-weight:600}
 /* warnings */
 .warn{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:var(--pad-card);font-size:var(--fs-body);line-height:var(--lh-body)}
 .warn b{font-size:var(--fs-card);font-weight:600;line-height:1.3}
@@ -554,8 +555,10 @@ ul.todo li.done .txt{text-decoration:line-through;color:var(--muted)}
   .sample{flex-direction:column;align-items:flex-start;gap:6px}
   .sample b{font-size:12px;line-height:1.3}
   .sample small{display:none}
+  .tiles{gap:10px}
   .tile{padding:12px 10px}
   .tile .t svg{display:none}
+  .tile .meta{flex-direction:column;align-items:flex-start;gap:3px}
 }
 @media (max-width:400px){
   .introreaper,.introreaper svg{width:72px}

@@ -644,7 +644,7 @@ async function show(d, fresh, item){
   const tileEnd = w => w ? 'button' : 'div';
   $('tiles').innerHTML = [
     `<${tileTag(dlWhere,'deadline').replace('class="tile"', `class="tile${d.deadline ? ' due' : ''}"`)}><span class="t">${ic('hourglass')}Deadline</span><b>${d.deadline ? (d.days < 0 ? 'Passed' : d.days === 0 ? 'Today' : `${d.days}<span class="unit"> day${d.days === 1 ? '' : 's'}</span>`) : 'None'}</b><span class="meta"><small>${d.deadline ? esc(fmtDate(d.deadline)) : ''}</small>${dlWhere ? `<span class="where">${ic('eye')}Show in Letter</span>` : ''}</span></${tileEnd(dlWhere)}>`,
-    `<${tileTag(amWhere,'amount')}><span class="t">${ic('coins')}Amount</span><b>${d.amount ? esc(String(d.amount).replace(/\s*\(.*\)/,'')) : 'None'}</b><span class="meta">${scam ? '<small>Do not pay</small>' : ''}${amWhere ? `<span class="where">${ic('eye')}Show in Letter</span>` : ''}</span></${tileEnd(amWhere)}>`,
+    `<${tileTag(amWhere,'amount')}><span class="t">${ic('coins')}Amount</span><b${d.amount && String(d.amount).replace(/\s*\(.*\)/,'').length > 8 ? ' class="long"' : ''}>${d.amount ? esc(String(d.amount).replace(/\s*\(.*\)/,'')) : 'None'}</b><span class="meta">${scam ? '<small>Do not pay</small>' : ''}${amWhere ? `<span class="where">${ic('eye')}Show in Letter</span>` : ''}</span></${tileEnd(amWhere)}>`,
     `<div class="tile"><span class="t">${ic(risk[2])}Scam Risk</span><b style="color:${risk[3]}">${risk[0]}</b><span class="meta"><small>${risk[1]}</small></span></div>`].join('');
 
   $('tiles').querySelectorAll('[data-where]').forEach(b => b.onclick = () => {
